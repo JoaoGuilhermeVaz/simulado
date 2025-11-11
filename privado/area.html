@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - VetClinic</title>
+    <link rel="stylesheet" href="/publico/estilo.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container">
+        <h1>VetClinic</h1>
+        <nav>
+          <a href="#" class="nav-link" data-target="secao-consultas">Consultas</a>
+          <a href="#" class="nav-link" data-target="secao-clientes">Clientes</a>
+          <a href="#" class="nav-link" data-target="secao-animais">Animais</a>
+          <a href="#" class="nav-link" data-target="secao-veterinarios">Veterinários</a>
+          <a href="/logout" class="nav-link-logout">Sair</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- SEÇÃO DE CONSULTAS (Padrão) -->
+      <section id="secao-consultas" class="secao-painel ativa">
+        <h2>Agenda de Consultas</h2>
+        <button class="btn" id="btn-nova-consulta">Agendar Nova Consulta</button>
+        <div id="formulario-nova-consulta" class="formulario-modal" style="display: none">
+          <form id="form-consulta">
+            <h3>Nova Consulta</h3>
+            <label for="consulta-data">Data:</label>
+            <input type="date" id="consulta-data" required />
+            <label for="consulta-hora">Hora:</label>
+            <input type="time" id="consulta-hora" required />
+            <label for="consulta-animal">Animal:</label>
+            <select id="consulta-animal" required></select>
+            <label for="consulta-vet">Veterinário:</label>
+            <select id="consulta-vet" required></select>
+            <label for="consulta-obs">Observações:</label>
+            <textarea id="consulta-obs"></textarea>
+            <div class="botoes-form">
+              <button type="submit" class="btn">Salvar</button>
+              <button type="button" class="btn-cancelar" id="btn-cancelar-consulta">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <table id="tabela-consultas">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Hora</th>
+              <th>Animal</th>
+              <th>Veterinário</th>
+              <th>Observações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dados vêm da API -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SEÇÃO DE CLIENTES -->
+      <section id="secao-clientes" class="secao-painel">
+        <h2>Gerenciar Clientes</h2>
+         <button class="btn" id="btn-novo-cliente">Adicionar Cliente</button>
+         <div id="formulario-novo-cliente" class="formulario-modal" style="display: none">
+           <form id="form-cliente">
+             <h3>Novo Cliente</h3>
+             <label for="cliente-nome">Nome:</label>
+             <input type="text" id="cliente-nome" required />
+             <label for="cliente-telefone">Telefone:</label>
+             <input type="tel" id="cliente-telefone" />
+             <label for="cliente-email">Email:</label>
+             <input type="email" id="cliente-email" />
+             <label for="cliente-endereco">Endereço:</label>
+             <input type="text" id="cliente-endereco" />
+             <div class="botoes-form">
+               <button type="submit" class="btn">Salvar</button>
+               <button type="button" class="btn-cancelar" id="btn-cancelar-cliente">Cancelar</button>
+             </div>
+           </form>
+         </div>
+        <table id="tabela-clientes">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th>Endereço</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dados vêm da API -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SEÇÃO DE ANIMAIS -->
+      <section id="secao-animais" class="secao-painel">
+        <h2>Gerenciar Animais</h2>
+        <button class="btn" id="btn-novo-animal">Adicionar Animal</button>
+         <div id="formulario-novo-animal" class="formulario-modal" style="display: none">
+           <form id="form-animal">
+             <h3>Novo Animal</h3>
+             <label for="animal-nome">Nome:</label>
+             <input type="text" id="animal-nome" required />
+             <label for="animal-especie">Espécie:</label>
+             <input type="text" id="animal-especie" required />
+             <label for="animal-raca">Raça:</label>
+             <input type="text" id="animal-raca" />
+             <label for="animal-idade">Idade:</label>
+             <input type="number" id="animal-idade" />
+             <label for="animal-cliente">Dono (Cliente):</label>
+             <select id="animal-cliente" required></select>
+             <div class="botoes-form">
+               <button type="submit" class="btn">Salvar</button>
+               <button type="button" class="btn-cancelar" id="btn-cancelar-animal">Cancelar</button>
+             </div>
+           </form>
+         </div>
+        <table id="tabela-animais">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Espécie</th>
+              <th>Raça</th>
+              <th>Idade</th>
+              <th>Dono</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dados vêm da API -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SEÇÃO DE VETERINÁRIOS -->
+      <section id="secao-veterinarios" class="secao-painel">
+        <h2>Gerenciar Veterinários</h2>
+        <button class="btn" id="btn-novo-veterinario">Adicionar Veterinário</button>
+         <div id="formulario-novo-veterinario" class="formulario-modal" style="display: none">
+           <form id="form-veterinario">
+             <h3>Novo Veterinário</h3>
+             <label for="vet-nome">Nome:</label>
+             <input type="text" id="vet-nome" required />
+             <label for="vet-crmv">CRMV:</label>
+             <input type="text" id="vet-crmv" required />
+             <label for="vet-especialidade">Especialidade:</label>
+             <input type="text" id="vet-especialidade" />
+             <div class="botoes-form">
+               <button type="submit" class="btn">Salvar</button>
+               <button type="button" class="btn-cancelar" id="btn-cancelar-vet">Cancelar</button>
+             </div>
+           </form>
+         </div>
+        <table id="tabela-veterinarios">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>CRMV</th>
+              <th>Especialidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dados vêm da API -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Script principal da área privada -->
+    <script src="/privado/app.js"></script>
+  </body>
+</html>

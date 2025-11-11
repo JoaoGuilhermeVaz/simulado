@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetClinic - Login</title>
+    <link rel="stylesheet" href="/publico/estilo.css" />
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <form action="/login" method="post" class="login-form">
+        <h1>VetClinic</h1>
+        <p>Acesso ao Sistema</p>
+        <div class="input-group">
+          <label for="usuario">Usuário</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            placeholder="Seu usuário"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Sua senha"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-login">Entrar</button>
+        <div id="caixaMensagem" class="mensagem-erro"></div>
+      </form>
+    </div>
+
+    <script>
+      const parametros = new URLSearchParams(window.location.search);
+      let caixaMensagem = document.getElementById("caixaMensagem");
+      if (parametros.get("erro") == 1) {
+        caixaMensagem.innerHTML = "Usuário e/ou senha incorretos";
+      }
+    </script>
+  </body>
+</html>
